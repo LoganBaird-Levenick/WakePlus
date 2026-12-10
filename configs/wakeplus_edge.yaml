@@ -1,0 +1,36 @@
+# WakePlus-Edge: Pi 5 / Home Assistant / phone. ONNX INT8/FP32.
+model:
+  tier: edge
+  backbone: bcresnet   # bcresnet | repcnn
+  tau: 4               # width multiplier -> 245,873 params at 40 mels (measured)
+  n_mels: 40
+  window_samples: 400  # 25 ms @ 16 kHz
+  hop_samples: 160     # 10 ms @ 16 kHz
+  n_fft: 512
+  pre_emphasis: 0.97
+  receptive_frames: 200  # ~2 s of mel context per training clip (phrase + buffer)
+  dropout: 0.10
+features:
+  sample_rate: 16000
+augment:
+  snr_db: [-5, 20]
+  specaugment: { freq_mask: 8, time_mask: 20, p: 0.5 }
+  speed: [0.9, 1.1]
+  gain_db: [-12, 6]
+  rir_prob: 0.5
+  noise_prob: 0.8
+train:
+  epochs: 60
+  batch_size: 64
+  lr: 1e-3
+  weight_decay: 1e-4
+  focal_gamma: 2.0
+  hard_topk_negatives: 50   # 0 = use all negatives in batch
+  max_negative_weight: 200  # linear ramp 1 -> this over training (OpenWakeWord-style)
+  frame_aux_weight: 0.25
+  seed: 17
+eval:
+  thresholds: [0.5]
+  far_targets_per_hour: [0.05, 0.5, 1.0, 3.0]
+  smoothing_frames: 5
+  refractory_sec: 1.0

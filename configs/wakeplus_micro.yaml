@@ -1,0 +1,39 @@
+# WakePlus-Micro: ESP32-S3 / ESPHome (TFLite-Micro, INT8 streaming).
+# Same training code as Edge; smaller tau + re-parameterised RepCNN option.
+model:
+  tier: micro
+  backbone: repcnn     # re-parameterised to a single branch at export
+  tau: 1
+  n_mels: 40
+  window_samples: 400
+  hop_samples: 160
+  n_fft: 512
+  pre_emphasis: 0.97
+  receptive_frames: 160  # ~1.6 s
+  dropout: 0.10
+features:
+  sample_rate: 16000
+augment:
+  snr_db: [-5, 20]
+  specaugment: { freq_mask: 8, time_mask: 16, p: 0.5 }
+  speed: [0.9, 1.1]
+  gain_db: [-12, 6]
+  rir_prob: 0.5
+  noise_prob: 0.8
+train:
+  epochs: 80
+  batch_size: 64
+  lr: 1e-3
+  weight_decay: 1e-4
+  focal_gamma: 2.0
+  hard_topk_negatives: 50
+  max_negative_weight: 200
+  frame_aux_weight: 0.25
+  seed: 17
+eval:
+  thresholds: [0.9]
+  far_targets_per_hour: [0.05, 0.5, 1.0, 3.0]
+  smoothing_frames: 5
+  refractory_sec: 1.0
+export:
+  tensor_arena_bytes: 32768

@@ -1,0 +1,40 @@
+# WakePlus v1 phrase set (English). See docs/RESEARCH.md for rationale.
+# Bare "WakePlus" is included as a variant, but the primary trained phrase
+# is "Hey WakePlus": two extra syllables materially improve discrimination
+# against media speech such as "wake up".
+phrase: "Hey WakePlus"
+variants:
+  - "Hey WakePlus"
+  - "WakePlus"
+  - "Okay WakePlus"
+  - "Hey wake plus"
+  - "Wake Plus"
+
+# Phonetic / lexical confusables: length- and edit-close, plus media-style
+# fuzzy phrases. Synthesised with the same TTS pipeline at lower counts and
+# oversampled during training (see hard_topk / negative sampling in train.py).
+confusables:
+  - { text: "Hey wake up", weight: 4 }
+  - { text: "Wake up", weight: 4 }
+  - { text: "Hey wake bus", weight: 3 }
+  - { text: "Hey make plus", weight: 3 }
+  - { text: "Hey take plus", weight: 3 }
+  - { text: "Okay wake up", weight: 3 }
+  - { text: "Hey wake+", weight: 2 }
+  - { text: "Hey wake blush", weight: 2 }
+  - { text: "Wake plus wake", weight: 2 }
+  - { text: "Hey wake claw", weight: 2 }
+  - { text: "Hey whale plus", weight: 2 }
+  - { text: "Hey wake pods", weight: 2 }
+  - { text: "Awake plus", weight: 2 }
+  - { text: "Hey wake-up call", weight: 2 }
+  - { text: "Wake up please", weight: 2 }
+  - { text: "Hey Google", weight: 1 }
+  - { text: "Hey Alexa", weight: 1 }
+  - { text: "Hey Jarvis", weight: 1 }
+  - { text: "Okay Google", weight: 1 }
+
+# Other-assistant phrases are negatives for WakePlus (and, conversely, the
+# benchmark phrases used to validate the pipeline against OpenWakeWord /
+# Porcupine on identical data — see scripts/benchmark.py).
+benchmark_phrases: ["Alexa", "Hey Jarvis", "Computer"]

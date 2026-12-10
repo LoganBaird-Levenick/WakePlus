@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wakeplus"
+version = "0.1.0"
+description = "WakePlus: open-weights streaming wake-word engine (Hey WakePlus) — BC-ResNet/RepCNN student, ONNX + TFLite-Micro exports"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [{ name = "WakePlus contributors" }]
+keywords = ["wake-word", "keyword-spotting", "speech", "onnx", "edge-ai"]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "torch>=2.2",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+onnx = ["onnx>=1.16", "onnxruntime>=1.17"]
+eval = ["onnxruntime>=1.17", "huggingface_hub>=0.23"]
+synth-kokoro = ["kokoro>=0.9", "soundfile>=0.12"]
+synth-piper = ["piper-tts>=1.2"]
+dev = ["pytest>=8", "onnx>=1.16", "onnxruntime>=1.17"]
+colab = ["onnx>=1.16", "onnxruntime>=1.17", "huggingface_hub>=0.23", "soundfile>=0.12", "datasets>=2.20", "transformers>=4.40"]
+
+[project.scripts]
+wakeplus-train = "wakeplus.train:main"
+wakeplus-eval = "wakeplus.eval:main"
+wakeplus-export = "wakeplus.export:main"
+wakeplus-synth = "wakeplus.synth:main"
+wakeplus-publish = "wakeplus.hf_publish:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
